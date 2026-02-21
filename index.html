@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Greatness Cannot Be Planned · Stanley & Lehman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+    // RESET & BASE
+    // ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #080B14;
+      --surface:    #0E1323;
+      --surface2:   #111827;
+      --border:     #162040;
+      --accent:     #5B8AF0;
+      --amber:      #F0A030;
+      --text:       #C8D4E8;
+      --muted:      #5A6880;
+      --surface-a:  rgba(91,138,240,0.08);
+      --surface-b:  rgba(240,160,48,0.08);
+      --glow:       rgba(91,138,240,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+    // NAV
+    // ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(8,11,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .lang-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: var(--surface-a);
+      border: 1px solid rgba(91,138,240,0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .lang-btn:hover {
+      background: rgba(91,138,240,0.18);
+      border-color: var(--accent);
+    }
+
+    /* progress bar */
+    #progress {
+      position: fixed;
+      top: 58px; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--amber));
+      z-index: 101;
+      transition: width 0.1s linear;
+    }
+
+    /* ============================================================
+    // HERO
+    // ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0 2rem;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+    }
+
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      opacity: 0.85;
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tagline {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      margin-bottom: 2.8rem;
+      font-style: italic;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      border: 1px solid rgba(91,138,240,0.4);
+      padding: 0.7rem 1.6rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      background: var(--surface-a);
+    }
+
+    .hero-cta:hover {
+      background: rgba(91,138,240,0.16);
+      border-color: var(--accent);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint svg { opacity: 0.5; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ============================================================
+    // SECTIONS
+    // ============================================================ */
+    section {
+      padding: 7rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 60px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--text);
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .section-body p + p { margin-top: 1rem; }
+
+    .section-body strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .section-body em {
+      color: var(--amber);
+      font-style: normal;
+    }
+
+    /* divider */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+    // INTRO GRID
+    // ============================================================ */
+    .claim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+    }
+
+    .claim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .claim-card:hover {
+      border-color: rgba(91,138,240,0.35);
+      background: var(--surface2);
+    }
+
+    .claim-card-icon {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      background: var(--surface-a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+      font-size: 1.1rem;
+    }
+
+    .claim-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .claim-card-body {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+    // PICBREEDER — Full-width callout
+    // ============================================================ */
+    .callout-full {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 2.4rem 2.8rem;
+      margin-top: 2.8rem;
+    }
+
+    .callout-full .callout-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .callout-full p {
+      font-size: 0.97rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .callout-full p + p { margin-top: 0.85rem; }
+
+    /* experiment diagram */
+    .experiment-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 680px) {
+      .experiment-row { grid-template-columns: 1fr; }
+    }
+
+    .exp-box {
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .exp-box.fail {
+      background: rgba(240,80,80,0.06);
+      border-color: rgba(240,80,80,0.2);
+    }
+
+    .exp-box.success {
+      background: var(--surface-a);
+      border-color: rgba(91,138,240,0.3);
+    }
+
+    .exp-box-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .exp-box.fail .exp-box-label { color: #E05050; }
+    .exp-box.success .exp-box-label { color: var(--accent); }
+
+    .exp-box-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+    // STEPPING STONES PATH
+    // ============================================================ */
+    .path-container {
+      margin-top: 3rem;
+      padding: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .path-label-top {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .path-nodes {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-width: 600px;
+    }
+
+    .path-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .path-node-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 500;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+      border: 2px solid;
+      transition: box-shadow 0.3s;
+    }
+
+    .path-node-circle:hover {
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .path-node.intermediate .path-node-circle {
+      background: var(--surface2);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .path-node.start .path-node-circle {
+      background: rgba(91,138,240,0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .path-node.end .path-node-circle {
+      background: rgba(240,160,48,0.15);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .path-node-desc {
+      margin-top: 0.8rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      max-width: 80px;
+      line-height: 1.4;
+    }
+
+    .path-node.end .path-node-desc { color: var(--amber); }
+    .path-node.start .path-node-desc { color: var(--accent); }
+
+    .path-connector {
+      flex-shrink: 0;
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 2.5rem;
+    }
+
+    .path-connector-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), rgba(91,138,240,0.3));
+      position: relative;
+    }
+
+    .path-connector-arrow {
+      position: absolute;
+      right: -3px;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid rgba(91,138,240,0.4);
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+    }
+
+    .path-unrelated {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: rgba(90,104,128,0.6);
+      text-align: center;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    /* example below path */
+    .path-example {
+      margin-top: 1.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .path-example strong { color: var(--text); }
+
+    /* ============================================================
+    // NOVELTY SEARCH ALGORITHM
+    // ============================================================ */
+    .algo-container {
+      margin-top: 2.8rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 720px) {
+      .algo-container { grid-template-columns: 1fr; }
+    }
+
+    .algo-box {
+      border-radius: 10px;
+      padding: 1.8rem;
+      border: 1px solid;
+    }
+
+    .algo-box.objective {
+      background: rgba(240,80,80,0.05);
+      border-color: rgba(240,80,80,0.2);
+    }
+
+    .algo-box.novelty {
+      background: var(--surface-a);
+      border-color: rgba(91,138,240,0.3);
+    }
+
+    .algo-box-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .algo-box.objective .algo-box-title { color: #E05050; }
+    .algo-box.novelty .algo-box-title { color: var(--accent); }
+
+    .algo-step {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .algo-step-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--border);
+      background: var(--surface2);
+      border-radius: 3px;
+      padding: 0.1rem 0.4rem;
+      height: fit-content;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .algo-box.novelty .algo-step-num { color: var(--accent); border: 1px solid rgba(91,138,240,0.3); }
+    .algo-box.objective .algo-step-num { color: #E05050; border: 1px solid rgba(240,80,80,0.2); }
+
+    .algo-result {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .algo-box.objective .algo-result {
+      background: rgba(240,80,80,0.1);
+      color: #E05050;
+    }
+
+    .algo-box.novelty .algo-result {
+      background: rgba(91,138,240,0.12);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+    // LIFE APPLICATION
+    // ============================================================ */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.8rem;
+    }
+
+    .life-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.8rem;
+      transition: border-color 0.2s;
+    }
+
+    .life-card:hover {
+      border-color: rgba(91,138,240,0.3);
+    }
+
+    .life-card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .life-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .life-card-from {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(240,80,80,0.8);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.3rem;
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .life-card-to {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+
+    .life-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+    // TENSION — THE BIG INSIGHT
+    // ============================================================ */
+    .tension-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 2.8rem;
+    }
+
+    @media (max-width: 680px) {
+      .tension-grid { grid-template-columns: 1fr; }
+      .tension-vs { display: none; }
+    }
+
+    .tension-box {
+      border-radius: 10px;
+      padding: 1.8rem;
+      border: 1px solid;
+    }
+
+    .tension-box.small-obj {
+      background: var(--surface-a);
+      border-color: rgba(91,138,240,0.3);
+    }
+
+    .tension-box.grand-obj {
+      background: var(--surface-b);
+      border-color: rgba(240,160,48,0.3);
+    }
+
+    .tension-box-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .tension-box.small-obj .tension-box-label { color: var(--accent); }
+    .tension-box.grand-obj .tension-box-label { color: var(--amber); }
+
+    .tension-box-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+
+    .tension-box p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tension-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .tension-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 0.25rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .tension-list li::before {
+      content: '→';
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .tension-box.small-obj .tension-list li::before { color: var(--accent); }
+    .tension-box.grand-obj .tension-list li::before { color: var(--amber); }
+
+    .tension-vs {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .paradox-box {
+      margin-top: 2rem;
+      padding: 2rem 2.4rem;
+      background: linear-gradient(135deg, rgba(91,138,240,0.08), rgba(240,160,48,0.08));
+      border: 1px solid rgba(91,138,240,0.25);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .paradox-box p {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: #fff;
+      line-height: 1.5;
+    }
+
+    .paradox-box em {
+      color: var(--amber);
+      font-style: normal;
+    }
+
+    /* ============================================================
+    // QUOTE CARDS
+    // ============================================================ */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.8rem;
+    }
+
+    .quote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .quote-card:hover {
+      border-color: rgba(91,138,240,0.35);
+      transform: translateY(-2px);
+    }
+
+    .quote-card::before {
+      content: '"';
+      position: absolute;
+      top: 0.5rem; left: 1.2rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 3.5rem;
+      color: var(--accent);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .quote-card blockquote {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .quote-card .quote-zh {
+      margin-top: 0.7rem;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.65;
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      display: none;
+    }
+
+    /* ============================================================
+    // RESOURCES
+    // ============================================================ */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.4rem;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem 1.5rem;
+      transition: border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .resource-card:hover {
+      border-color: rgba(91,138,240,0.35);
+    }
+
+    .resource-type {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .resource-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+    // FOOTER
+    // ============================================================ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ============================================================
+    // SCROLL REVEAL
+    // ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+    // LANG HIDE UTILS
+    // ============================================================ */
+    [data-lang] { display: none; }
+
+    body.lang-en [data-lang="en"],
+    body.lang-zh [data-lang="zh"] {
+      display: block;
+    }
+
+    body.lang-en .quote-card .quote-zh { display: none !important; }
+    body.lang-zh .quote-card .quote-zh { display: block; }
+    body.lang-zh .quote-card blockquote { display: none; }
+
+    /* inline spans */
+    [data-lang-inline] { display: none; }
+    body.lang-en [data-lang-inline="en"],
+    body.lang-zh [data-lang-inline="zh"] {
+      display: inline;
+    }
+
+    /* ============================================================
+    // RESPONSIVE
+    // ============================================================ */
+    @media (max-width: 600px) {
+      section { padding: 5rem 1.2rem; }
+      .callout-full { padding: 1.5rem 1.4rem; }
+      nav { padding: 0 1.2rem; }
+      .path-container { padding: 1.5rem 1.2rem; }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>01 /</span> Why Greatness Cannot Be Planned
+  </div>
+  <button
+    class="lang-btn"
+    onclick="setLang(currentLang==='en'?'zh':'en')"
+    id="lang-toggle"
+  >
+    中文
+  </button>
+</nav>
+
+<div id="progress"></div>
+
+<!-- HERO -->
+<section class="hero" style="padding-top:58px; max-width:100%;">
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-label">
+      <span data-lang-inline="en">Kenneth O. Stanley &amp; Joel Lehman · MIT Press · 2015</span>
+      <span data-lang-inline="zh">肯尼斯·斯坦利 &amp; 乔尔·莱曼 · MIT出版社 · 2015</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span data-lang-inline="en">Why <span class="accent">Greatness</span><br>Cannot Be Planned</span>
+      <span data-lang-inline="zh">为什么<span class="accent">伟大</span><br>不能被计划</span>
+    </h1>
+
+    <div class="hero-sub">THE MYTH OF THE OBJECTIVE · 目标的神话</div>
+
+    <div class="hero-tagline">
+      <span data-lang-inline="en">Greatness never arrives on schedule.</span>
+      <span data-lang-inline="zh">伟大从不按计划到来。</span>
+    </div>
+
+    <a href="#intro" class="hero-cta">
+      <span data-lang-inline="en">Explore the ideas</span>
+      <span data-lang-inline="zh">探索核心思想</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 2L12 7L7 12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
+      <rect x="1" y="1" width="14" height="18" rx="7" stroke="#5A6880" stroke-width="1.2"/>
+      <circle cx="8" cy="7" r="2" fill="#5A6880"/>
+    </svg>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 1: INTRO -->
+<section id="intro">
+  <div class="section-label">
+    <span data-lang-inline="en">The Central Claim</span>
+    <span data-lang-inline="zh">核心论点</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">The Objective is the Enemy</span>
+    <span data-lang-inline="zh">目标，是敌人</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>Stanley and Lehman open with a provocative claim born from AI research: <strong>the most ambitious dreams cannot be reached by aiming directly at them.</strong> Not sometimes. Almost always.</p>
+      <p>Every great human achievement — the internet, penicillin, the theory of relativity, the modern computer — was <em>not the result of careful objective-setting.</em> They emerged sideways, from unexpected places, through paths that had no apparent connection to the final destination.</p>
+      <p>Worse: the act of setting objectives for truly ambitious goals <strong>actively makes it harder to achieve them.</strong> The more precisely you aim, the more you constrain the search space — and the stepping stones you need are outside that space.</p>
+    </div>
+    <div data-lang="zh">
+      <p>斯坦利和莱曼以一个源自AI研究的惊人论断开篇：<strong>最宏大的梦想无法通过直接瞄准来实现。</strong>不是偶尔，而是几乎每一次。</p>
+      <p>人类每一项伟大成就——互联网、青霉素、相对论、现代计算机——<em>都不是精心制定目标的产物。</em>它们从意想不到的地方斜向生长，经由那些与最终目的地毫无明显关联的路径浮现。</p>
+      <p>更糟的是：为真正宏大的目标设定明确的目标，<strong>实际上会让你更难实现它们。</strong>你瞄准得越精确，你就越是在压缩搜索空间——而你所需要的踏脚石，恰恰在那个空间之外。</p>
+    </div>
+  </div>
+
+  <div class="claim-grid">
+    <div class="claim-card reveal reveal-delay-1">
+      <div class="claim-card-icon">🌐</div>
+      <div class="claim-card-title">
+        <span data-lang-inline="en">The Internet</span>
+        <span data-lang-inline="zh">互联网</span>
+      </div>
+      <div class="claim-card-body">
+        <span data-lang-inline="en">Born from ARPANET — a military network. Nobody planned a global information web.</span>
+        <span data-lang-inline="zh">诞生于ARPANET——一个军用网络。没有人计划建造一个全球信息网络。</span>
+      </div>
+    </div>
+    <div class="claim-card reveal reveal-delay-2">
+      <div class="claim-card-icon">💊</div>
+      <div class="claim-card-title">
+        <span data-lang-inline="en">Penicillin</span>
+        <span data-lang-inline="zh">青霉素</span>
+      </div>
+      <div class="claim-card-body">
+        <span data-lang-inline="en">Fleming noticed mold killing bacteria on a contaminated petri dish. Pure accidental curiosity.</span>
+        <span data-lang-inline="zh">弗莱明注意到霉菌在污染培养皿上杀死了细菌。纯粹偶然的好奇心。</span>
+      </div>
+    </div>
+    <div class="claim-card reveal reveal-delay-3">
+      <div class="claim-card-icon">☢️</div>
+      <div class="claim-card-title">
+        <span data-lang-inline="en">Radioactivity</span>
+        <span data-lang-inline="zh">放射性</span>
+      </div>
+      <div class="claim-card-body">
+        <span data-lang-inline="en">Becquerel accidentally discovered it while studying phosphorescence. The goal pointed nowhere near it.</span>
+        <span data-lang-inline="zh">贝克勒尔在研究磷光时意外发现了它。他的目标与此毫无关联。</span>
+      </div>
+    </div>
+    <div class="claim-card reveal reveal-delay-4">
+      <div class="claim-card-icon">🧬</div>
+      <div class="claim-card-title">
+        <span data-lang-inline="en">Evolution</span>
+        <span data-lang-inline="zh">进化</span>
+      </div>
+      <div class="claim-card-body">
+        <span data-lang-inline="en">The greatest achiever in all of nature — and it has no objectives. It just explores.</span>
+        <span data-lang-inline="zh">自然界最伟大的成就者——却毫无目标。它只是在探索。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 2: PICBREEDER -->
+<section id="picbreeder">
+  <div class="section-label">
+    <span data-lang-inline="en">Ch.01 — The Proof</span>
+    <span data-lang-inline="zh">第一章 — 实验证明</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">The Picbreeder Experiment</span>
+    <span data-lang-inline="zh">图像繁殖实验</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>Stanley created <strong>Picbreeder</strong>: an online platform where users "breed" images. Starting from random patterns, users select which images look most interesting — those selected images then produce "offspring" through algorithmic mutation. Over time, astonishing complexity can emerge.</p>
+    </div>
+    <div data-lang="zh">
+      <p>斯坦利创建了 <strong>Picbreeder</strong>：一个用户可以"繁殖"图像的在线平台。从随机图案开始，用户选择最有趣的图像——这些被选中的图像通过算法变异产生"后代"。随着时间推移，惊人的复杂性得以涌现。</p>
+    </div>
+  </div>
+
+  <div class="experiment-row reveal reveal-delay-2">
+    <div class="exp-box fail">
+      <div class="exp-box-label">
+        <span data-lang-inline="en">Objective-Driven · FAILED</span>
+        <span data-lang-inline="zh">目标导向 · 失败</span>
+      </div>
+      <div class="exp-box-title">
+        <span data-lang-inline="en">"Breed me a car"</span>
+        <span data-lang-inline="zh">"给我繁殖一辆车"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">When users tried to breed toward a specific objective — a car, a face, an alien — they consistently failed. Each generation looked like a slightly better attempt at the goal, but they always converged on a dead end. The objective blinded them to the intermediate steps needed.</span>
+        <span data-lang-inline="zh">当用户试图朝着特定目标繁殖——一辆车、一张脸、一个外星人——他们一次次失败。每一代都像是对目标稍微更好的尝试，但总是陷入死局。目标使他们对所需的中间步骤视而不见。</span>
+      </p>
+    </div>
+    <div class="exp-box success">
+      <div class="exp-box-label">
+        <span data-lang-inline="en">Novelty-Driven · SUCCEEDED</span>
+        <span data-lang-inline="zh">新奇导向 · 成功</span>
+      </div>
+      <div class="exp-box-title">
+        <span data-lang-inline="en">"What looks interesting?"</span>
+        <span data-lang-inline="zh">"什么看起来有趣？"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">When users simply followed what looked most interesting to them at each step — ignoring any final goal — human faces, spacecraft, alien creatures, cars, and skulls all emerged. The car they couldn't breed by aiming at it, emerged naturally from pure curiosity-driven exploration.</span>
+        <span data-lang-inline="zh">当用户只是在每一步追随最有趣的东西——忽略任何最终目标——人类面孔、宇宙飞船、外星生物、汽车和骷髅头全都涌现了出来。那辆他们无法通过瞄准来繁殖的车，从纯粹的好奇心探索中自然浮现。</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="callout-full reveal reveal-delay-3">
+    <div class="callout-title">
+      <span data-lang-inline="en">The Core Lesson</span>
+      <span data-lang-inline="zh">核心启示</span>
+    </div>
+    <div data-lang="en">
+      <p><strong>A system with no single defined goal can still produce astonishing results</strong> — and will consistently outperform a system that is objective-locked. This is not a paradox. It is a feature of how complex achievement actually works.</p>
+      <p>Picbreeder also revealed something profound about collaboration: images evolved across thousands of users, each following their own curiosity. The human face didn't emerge from one person's intent — it emerged from a <em>collective stepping-stone trail</em> that nobody planned.</p>
+    </div>
+    <div data-lang="zh">
+      <p><strong>一个没有单一明确目标的系统仍然可以产生惊人的结果</strong>——而且将始终胜过一个被目标锁定的系统。这不是悖论，这是复杂成就实际运作方式的本质特征。</p>
+      <p>Picbreeder还揭示了一些关于协作的深刻道理：图像在数千名用户中进化，每个人都追随自己的好奇心。人类面孔不是从一个人的意图中涌现的——它从一条<em>没有人计划过的集体踏脚石轨迹</em>中浮现。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 3: STEPPING STONES -->
+<section id="stepping-stones">
+  <div class="section-label">
+    <span data-lang-inline="en">Ch.02 — Why Objectives Deceive</span>
+    <span data-lang-inline="zh">第二章 — 目标为何具有欺骗性</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">The Stepping Stone Problem</span>
+    <span data-lang-inline="zh">踏脚石问题</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>To reach Point Z, you almost always must pass through Points A → B → C → M that look <em>nothing like Z</em> and have no apparent relationship to Z. This is the stepping stone problem.</p>
+      <p>Objectives are deceptive because <strong>they hide the stepping stones you need.</strong> The measure of "am I getting closer?" actively filters out the intermediate states that are the only path forward. You eliminate possibilities that seem unrelated — and those are exactly the ones you need.</p>
+      <p>Almost no prerequisite to any major invention was invented <strong>with that invention in mind.</strong> The transistor was not invented to create smartphones. Boolean logic was not invented to power computers.</p>
+    </div>
+    <div data-lang="zh">
+      <p>要到达终点Z，你几乎总是必须经过A → B → C → M这些节点，它们看起来与Z<em>毫无关联</em>，与Z也没有明显的联系。这就是踏脚石问题。</p>
+      <p>目标具有欺骗性，因为<strong>它们隐藏了你所需要的踏脚石。</strong>"我在接近吗？"这个问题会主动过滤掉那些作为唯一前进路径的中间状态。你会淘汰那些看似无关的可能性——而那些恰恰是你最需要的。</p>
+      <p>几乎没有任何重大发明的前提条件是<strong>为了那项发明而发明的。</strong>晶体管不是为了创造智能手机而发明的。布尔逻辑不是为了给计算机提供动力而发明的。</p>
+    </div>
+  </div>
+
+  <!-- Path Visualization -->
+  <div class="path-container reveal reveal-delay-2">
+    <div class="path-label-top">
+      <span data-lang-inline="en">The path to greatness — none of these steps look like the destination</span>
+      <span data-lang-inline="zh">通往伟大的路径 — 这些步骤没有一个看起来像目的地</span>
+    </div>
+
+    <div class="path-nodes">
+      <div class="path-node start">
+        <div class="path-node-circle">A</div>
+        <div class="path-node-desc">
+          <span data-lang-inline="en">Start<br>Curiosity</span>
+          <span data-lang-inline="zh">起点<br>好奇心</span>
+        </div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line" style="position:relative;">
+          <div class="path-connector-arrow"></div>
+        </div>
+      </div>
+
+      <div class="path-node intermediate">
+        <div class="path-node-circle">B</div>
+        <div class="path-node-desc">
+          <span data-lang-inline="en">Unrelated<br>Discovery</span>
+          <span data-lang-inline="zh">无关<br>发现</span>
+        </div>
+        <div class="path-unrelated">
+          <span data-lang-inline="en">≠ goal</span>
+          <span data-lang-inline="zh">≠ 目标</span>
+        </div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line" style="position:relative;">
+          <div class="path-connector-arrow"></div>
+        </div>
+      </div>
+
+      <div class="path-node intermediate">
+        <div class="path-node-circle">C</div>
+        <div class="path-node-desc">
+          <span data-lang-inline="en">Interesting<br>Tangent</span>
+          <span data-lang-inline="zh">有趣的<br>旁枝</span>
+        </div>
+        <div class="path-unrelated">
+          <span data-lang-inline="en">≠ goal</span>
+          <span data-lang-inline="zh">≠ 目标</span>
+        </div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line" style="position:relative;">
+          <div class="path-connector-arrow"></div>
+        </div>
+      </div>
+
+      <div class="path-node intermediate">
+        <div class="path-node-circle">M</div>
+        <div class="path-node-desc">
+          <span data-lang-inline="en">Hidden<br>Key</span>
+          <span data-lang-inline="zh">隐藏的<br>关键</span>
+        </div>
+        <div class="path-unrelated">
+          <span data-lang-inline="en">≠ goal</span>
+          <span data-lang-inline="zh">≠ 目标</span>
+        </div>
+      </div>
+
+      <div class="path-connector">
+        <div class="path-connector-line" style="position:relative;">
+          <div class="path-connector-arrow"></div>
+        </div>
+      </div>
+
+      <div class="path-node end">
+        <div class="path-node-circle">Z</div>
+        <div class="path-node-desc">
+          <span data-lang-inline="en">Greatness<br>Emerges</span>
+          <span data-lang-inline="zh">伟大<br>涌现</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="path-example">
+      <div data-lang="en">
+        <strong>Real example:</strong> Nuclear physics required classical mechanics (which has no "nuclear" in it) → electromagnetic theory → quantum mechanics → understanding atomic structure → fission. Nobody studying classical mechanics in 1820 was "working toward" nuclear weapons. Each step unlocked the next — but none pointed at the destination.
+      </div>
+      <div data-lang="zh">
+        <strong>真实案例：</strong>核物理需要经典力学（其中没有任何"核"的内容）→ 电磁理论 → 量子力学 → 对原子结构的理解 → 核裂变。1820年研究经典力学的人没有一个是在"朝着"核武器努力的。每一步都解锁了下一步——但没有一步指向最终目的地。
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 4: TREASURE HUNTER -->
+<section id="treasure-hunter">
+  <div class="section-label">
+    <span data-lang-inline="en">Ch.03 — Two Types of Searchers</span>
+    <span data-lang-inline="zh">第三章 — 两种探索者</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">The Treasure Hunter vs. The Planner</span>
+    <span data-lang-inline="zh">探宝者 vs. 规划者</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>Stanley and Lehman draw a sharp distinction between two types of seekers: <strong>the treasure hunter</strong> and <strong>the objective-setter.</strong></p>
+      <p>The objective-setter succeeds only when <em>the path is already well-mapped.</em> If you know exactly how to get from A to Z — if the terrain is familiar, the steps are clear, the metrics work — then yes, set objectives. Execute. Measure.</p>
+      <p>But the treasure hunter operates in unmapped terrain. They succeed not by knowing where the treasure is, but by exploring interesting ground, following their nose, and collecting promising stepping stones.</p>
+    </div>
+    <div data-lang="zh">
+      <p>斯坦利和莱曼在两种探索者之间划出了清晰的界限：<strong>探宝者</strong>和<strong>目标设定者。</strong></p>
+      <p>目标设定者只有在<em>路径已经被清晰绘制</em>时才能成功。如果你确切地知道如何从A到达Z——如果地形熟悉、步骤清晰、指标有效——那么，设定目标吧，执行，衡量。</p>
+      <p>但探宝者在未绘制的地形中行动。他们的成功不是因为知道宝藏在哪里，而是通过探索有趣的地方、跟随直觉、收集有前景的踏脚石。</p>
+    </div>
+  </div>
+
+  <div class="experiment-row reveal reveal-delay-2">
+    <div class="exp-box fail">
+      <div class="exp-box-label">
+        <span data-lang-inline="en">The Planner</span>
+        <span data-lang-inline="zh">规划者</span>
+      </div>
+      <div class="exp-box-title">
+        <span data-lang-inline="en">"I need to reach X by Q3."</span>
+        <span data-lang-inline="zh">"我要在第三季度达到X。"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">Works when the path is known. Fails catastrophically in novel territory. Eliminates all exploration that doesn't immediately point toward the objective. Converges on local optima. Misses transformative opportunities that "aren't in the plan."</span>
+        <span data-lang-inline="zh">在路径已知时有效。在新领域中惨败。淘汰所有不能立即指向目标的探索。收敛于局部最优。错过"不在计划中"的变革性机会。</span>
+      </p>
+    </div>
+    <div class="exp-box success">
+      <div class="exp-box-label">
+        <span data-lang-inline="en">The Treasure Hunter</span>
+        <span data-lang-inline="zh">探宝者</span>
+      </div>
+      <div class="exp-box-title">
+        <span data-lang-inline="en">"What's interesting here?"</span>
+        <span data-lang-inline="zh">"这里有什么有趣的？"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">Explores without a fixed destination. Collects promising stepping stones. Follows curiosity and novelty. Builds a map of interesting territory. From this map, unexpected paths to greatness emerge — paths that no objective-setter would have found.</span>
+        <span data-lang-inline="zh">在没有固定目的地的情况下探索。收集有前景的踏脚石。追随好奇心和新奇感。绘制有趣地形的地图。从这张地图上，通往伟大的意想不到的路径涌现出来——这些路径是目标设定者永远不会找到的。</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="callout-full reveal reveal-delay-3">
+    <div class="callout-title">
+      <span data-lang-inline="en">Science's Greatest Accidents</span>
+      <span data-lang-inline="zh">科学史上最伟大的意外</span>
+    </div>
+    <div data-lang="en">
+      <p><strong>X-rays:</strong> Röntgen noticed a fluorescent glow on a distant screen while experimenting with cathode rays. His objective was cathode rays — X-rays were the unplanned result.</p>
+      <p><strong>Teflon:</strong> Roy Plunkett was trying to make a new refrigerant. The polymerized gas that made his container lighter and frictionless was a total surprise.</p>
+      <p><strong>Post-it notes:</strong> Spencer Silver accidentally created a weak adhesive while trying to make a stronger one. Years later, a colleague used it to mark pages in a hymnal. The stepping stone waited years to find its pair.</p>
+    </div>
+    <div data-lang="zh">
+      <p><strong>X射线：</strong>伦琴在研究阴极射线时注意到远处屏幕上的荧光。他的目标是阴极射线——X射线是意外的结果。</p>
+      <p><strong>特氟龙：</strong>罗伊·普伦基特试图制造一种新型制冷剂。让他容器变轻、无摩擦的聚合气体完全出乎意料。</p>
+      <p><strong>便利贴：</strong>斯宾塞·西尔弗在试图制造更强力粘合剂时意外发明了弱粘合剂。多年后，一位同事用它在赞美诗集里标记页面。这块踏脚石等了多年才找到它的伴侣。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 5: NOVELTY SEARCH -->
+<section id="novelty-search">
+  <div class="section-label">
+    <span data-lang-inline="en">Ch.04 — The Algorithm</span>
+    <span data-lang-inline="zh">第四章 — 算法</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">Novelty Search — When Ignoring the Goal Wins</span>
+    <span data-lang-inline="zh">新奇搜索 — 忽略目标反而获胜</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>The scientific core of the book: Stanley and Lehman ran evolutionary algorithms on complex maze-navigation tasks. One algorithm optimized directly for the goal (reaching the exit). The other — <strong>novelty search</strong> — optimized only for finding novel behaviors, regardless of how close they were to the goal.</p>
+      <p>The result: <em>novelty search consistently outperformed goal-directed search</em> on deceptive problems. The algorithm that forgot about the objective found the exit more reliably than the algorithm that never stopped thinking about it.</p>
+    </div>
+    <div data-lang="zh">
+      <p>本书的科学核心：斯坦利和莱曼在复杂的迷宫导航任务上运行进化算法。一个算法直接优化目标（到达出口）。另一个——<strong>新奇搜索</strong>——只优化寻找新奇行为，无论这些行为距离目标有多远。</p>
+      <p>结果：<em>在欺骗性问题上，新奇搜索始终优于目标导向搜索。</em>忘记目标的算法比从未停止思考目标的算法更可靠地找到了出口。</p>
+    </div>
+  </div>
+
+  <div class="algo-container reveal reveal-delay-2">
+    <div class="algo-box objective">
+      <div class="algo-box-title">
+        <span data-lang-inline="en">Objective-Based Search</span>
+        <span data-lang-inline="zh">目标导向搜索</span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">01</span>
+        <span>
+          <span data-lang-inline="en">Generate population of solutions</span>
+          <span data-lang-inline="zh">生成解的种群</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">02</span>
+        <span>
+          <span data-lang-inline="en">Score each by distance to goal</span>
+          <span data-lang-inline="zh">按距目标距离评分</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">03</span>
+        <span>
+          <span data-lang-inline="en">Keep highest-scoring (closest to goal)</span>
+          <span data-lang-inline="zh">保留得分最高的（最接近目标）</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">04</span>
+        <span>
+          <span data-lang-inline="en">Discard "unrelated" explorations</span>
+          <span data-lang-inline="zh">丢弃"不相关"的探索</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">05</span>
+        <span>
+          <span data-lang-inline="en">Repeat → converge on local optimum</span>
+          <span data-lang-inline="zh">重复 → 收敛至局部最优</span>
+        </span>
+      </div>
+      <div class="algo-result">
+        <span data-lang-inline="en">Result: Gets stuck. Misses global optimum. Trapped by deceptive gradients.</span>
+        <span data-lang-inline="zh">结果：陷入困境。错过全局最优。被欺骗性梯度所困。</span>
+      </div>
+    </div>
+
+    <div class="algo-box novelty">
+      <div class="algo-box-title">
+        <span data-lang-inline="en">Novelty Search</span>
+        <span data-lang-inline="zh">新奇搜索</span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">01</span>
+        <span>
+          <span data-lang-inline="en">Generate population of solutions</span>
+          <span data-lang-inline="zh">生成解的种群</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">02</span>
+        <span>
+          <span data-lang-inline="en">Score each by how novel its behavior is</span>
+          <span data-lang-inline="zh">按行为的新奇程度评分</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">03</span>
+        <span>
+          <span data-lang-inline="en">Keep most novel (regardless of goal proximity)</span>
+          <span data-lang-inline="zh">保留最新奇的（不管距目标多远）</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">04</span>
+        <span>
+          <span data-lang-inline="en">Add all to "archive of stepping stones"</span>
+          <span data-lang-inline="zh">将全部添加到"踏脚石档案库"</span>
+        </span>
+      </div>
+      <div class="algo-step">
+        <span class="algo-step-num">05</span>
+        <span>
+          <span data-lang-inline="en">Repeat → naturally discovers the path</span>
+          <span data-lang-inline="zh">重复 → 自然发现路径</span>
+        </span>
+      </div>
+      <div class="algo-result">
+        <span data-lang-inline="en">Result: Finds the exit. Builds a rich map of possibility. Greatness emerges.</span>
+        <span data-lang-inline="zh">结果：找到出口。构建丰富的可能性地图。伟大涌现。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-full reveal reveal-delay-3" style="margin-top:1.5rem;">
+    <div class="callout-title">
+      <span data-lang-inline="en">Evolution Is The Greatest Novelty Searcher</span>
+      <span data-lang-inline="zh">进化是最伟大的新奇搜索者</span>
+    </div>
+    <div data-lang="en">
+      <p>Evolution has no objective. It doesn't "aim" at humans, at intelligence, at consciousness. It simply rewards what survives and reproduces — which is a form of local novelty pressure. <strong>And yet it produced all of life's complexity.</strong></p>
+      <p>This is the deepest proof: the greatest achiever in the history of this planet has been running a novelty search for 3.8 billion years. No plan. No objective. Just stepping stones, accumulating.</p>
+    </div>
+    <div data-lang="zh">
+      <p>进化没有目标。它不"瞄准"人类、智能或意识。它只是奖励能存活和繁殖的东西——这是一种局部新奇性压力。<strong>然而它产生了生命所有的复杂性。</strong></p>
+      <p>这是最深刻的证明：这个星球历史上最伟大的成就者已经运行了38亿年的新奇搜索。没有计划，没有目标。只有踏脚石，不断积累。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 6: LIFE APPLICATION -->
+<section id="life">
+  <div class="section-label">
+    <span data-lang-inline="en">Ch.05 — The Practice</span>
+    <span data-lang-inline="zh">第五章 — 实践</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">What This Means for Your Life</span>
+    <span data-lang-inline="zh">这对你的人生意味着什么</span>
+  </h2>
+
+  <div class="section-body reveal reveal-delay-1">
+    <div data-lang="en">
+      <p>The book is not an academic exercise. Stanley and Lehman extend novelty search to careers, science, education, startups, and personal growth. The implications are unsettling — and liberating.</p>
+    </div>
+    <div data-lang="zh">
+      <p>这本书不是学术练习。斯坦利和莱曼将新奇搜索扩展到职业、科学、教育、创业和个人成长。这些影响令人不安——同时也令人解放。</p>
+    </div>
+  </div>
+
+  <div class="life-grid">
+    <div class="life-card reveal reveal-delay-1">
+      <div class="life-card-icon">🎯</div>
+      <div class="life-card-title">
+        <span data-lang-inline="en">Career</span>
+        <span data-lang-inline="zh">职业</span>
+      </div>
+      <div class="life-card-from">
+        <span data-lang-inline="en">"I will be a partner by 40"</span>
+        <span data-lang-inline="zh">"我要在40岁前成为合伙人"</span>
+      </div>
+      <div class="life-card-to">
+        <span data-lang-inline="en">→ "What skill would open the most doors?"</span>
+        <span data-lang-inline="zh">→ "什么技能能打开最多的门？"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">The most successful careers were almost never planned. They emerged from following genuine curiosity and collecting surprising capabilities that turned out to be uniquely valuable.</span>
+        <span data-lang-inline="zh">最成功的职业几乎从来都不是计划出来的。它们从追随真正的好奇心中涌现，积累的出人意料的能力最终证明具有独特价值。</span>
+      </p>
+    </div>
+
+    <div class="life-card reveal reveal-delay-2">
+      <div class="life-card-icon">🔬</div>
+      <div class="life-card-title">
+        <span data-lang-inline="en">Science & Research</span>
+        <span data-lang-inline="zh">科学与研究</span>
+      </div>
+      <div class="life-card-from">
+        <span data-lang-inline="en">"Publish on approved topics"</span>
+        <span data-lang-inline="zh">"在核准课题上发表"</span>
+      </div>
+      <div class="life-card-to">
+        <span data-lang-inline="en">→ "Pursue the most interesting anomaly"</span>
+        <span data-lang-inline="zh">→ "追踪最有趣的异常现象"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">Rigid grant systems that demand "clear objectives" are destroying science's capacity for discovery. The greatest science happened in spaces of protected curiosity, not measurable outcomes.</span>
+        <span data-lang-inline="zh">要求"明确目标"的僵化资助体系正在摧毁科学的发现能力。最伟大的科学发生在受保护的好奇心空间里，而非可测量的成果中。</span>
+      </p>
+    </div>
+
+    <div class="life-card reveal reveal-delay-3">
+      <div class="life-card-icon">🚀</div>
+      <div class="life-card-title">
+        <span data-lang-inline="en">Startups</span>
+        <span data-lang-inline="zh">创业</span>
+      </div>
+      <div class="life-card-from">
+        <span data-lang-inline="en">"Execute the business plan"</span>
+        <span data-lang-inline="zh">"执行商业计划"</span>
+      </div>
+      <div class="life-card-to">
+        <span data-lang-inline="en">→ "Follow what users actually love"</span>
+        <span data-lang-inline="zh">→ "追随用户真正热爱的东西"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">The most famous startup pivots — YouTube (from dating site), Slack (from game company), Twitter (from podcasting) — were all novelty-search moves. They abandoned the objective and followed what was interesting.</span>
+        <span data-lang-inline="zh">最著名的创业转型——YouTube（来自约会网站）、Slack（来自游戏公司）、Twitter（来自播客）——都是新奇搜索的举措。他们放弃了目标，追随有趣的东西。</span>
+      </p>
+    </div>
+
+    <div class="life-card reveal reveal-delay-4">
+      <div class="life-card-icon">📚</div>
+      <div class="life-card-title">
+        <span data-lang-inline="en">Education</span>
+        <span data-lang-inline="zh">教育</span>
+      </div>
+      <div class="life-card-from">
+        <span data-lang-inline="en">"Standardize curriculum for outcomes"</span>
+        <span data-lang-inline="zh">"为成果标准化课程"</span>
+      </div>
+      <div class="life-card-to">
+        <span data-lang-inline="en">→ "Protect students' native curiosity"</span>
+        <span data-lang-inline="zh">→ "保护学生天生的好奇心"</span>
+      </div>
+      <p>
+        <span data-lang-inline="en">Standardized education optimizes for the known. But the future requires people who can navigate the unknown. Curiosity-driven learning produces stepping stones that outcome-driven learning eliminates.</span>
+        <span data-lang-inline="zh">标准化教育为已知优化。但未来需要能够驾驭未知的人。好奇心驱动的学习产生的踏脚石，正是结果驱动学习所淘汰的。</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="callout-full reveal reveal-delay-3" style="margin-top:2rem; border-left-color: var(--amber);">
+    <div class="callout-title" style="color: var(--amber);">
+      <span data-lang-inline="en">This Is NOT Permission for Aimlessness</span>
+      <span data-lang-inline="zh">这不是漫无目的的许可证</span>
+    </div>
+    <div data-lang="en">
+      <p>Stanley and Lehman are careful: this is not an argument for being passive or random. The treasure hunter is <strong>aggressively curious</strong> — following genuine interest with full energy, collecting stepping stones deliberately, always asking "does this open new doors?"</p>
+      <p>The distinction is between <em>small objectives</em> (ship this feature, finish this paper — useful, necessary) and <em>grand objectives</em> (become the greatest novelist, build a trillion-dollar company — dangerous, counterproductive when the path is unknown).</p>
+    </div>
+    <div data-lang="zh">
+      <p>斯坦利和莱曼很谨慎：这不是支持被动或随机的论点。探宝者是<strong>积极进取的好奇者</strong>——全力追随真正的兴趣，有意识地收集踏脚石，始终在问"这能打开新的门吗？"</p>
+      <p>区别在于<em>小目标</em>（发布这个功能，完成这篇论文——有用、必要）和<em>宏大目标</em>（成为最伟大的小说家，建立一家万亿美元公司——在路径未知时是危险且适得其反的）之间。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 7: THE BIG TENSION -->
+<section id="tension">
+  <div class="section-label">
+    <span data-lang-inline="en">The Core Tension</span>
+    <span data-lang-inline="zh">核心张力</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">The Paradox of Grand Ambition</span>
+    <span data-lang-inline="zh">宏大抱负的悖论</span>
+  </h2>
+
+  <div class="tension-grid reveal reveal-delay-1">
+    <div class="tension-box small-obj">
+      <div class="tension-box-label">
+        <span data-lang-inline="en">Small Objectives · Useful</span>
+        <span data-lang-inline="zh">小目标 · 有用</span>
+      </div>
+      <div class="tension-box-title">
+        <span data-lang-inline="en">Tactical Goals</span>
+        <span data-lang-inline="zh">战术目标</span>
+      </div>
+      <ul class="tension-list">
+        <li>
+          <span data-lang-inline="en">Finish this chapter</span>
+          <span data-lang-inline="zh">完成这一章</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Ship this feature</span>
+          <span data-lang-inline="zh">发布这个功能</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Hit this sprint velocity</span>
+          <span data-lang-inline="zh">达到这个迭代速度</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Close this deal</span>
+          <span data-lang-inline="zh">完成这笔交易</span>
+        </li>
+      </ul>
+      <p style="margin-top:0.8rem; font-size:0.83rem; color:var(--muted);">
+        <span data-lang-inline="en">Path is known. Metrics work. Objectives help you execute efficiently.</span>
+        <span data-lang-inline="zh">路径已知。指标有效。目标帮助你高效执行。</span>
+      </p>
+    </div>
+
+    <div class="tension-vs">vs</div>
+
+    <div class="tension-box grand-obj">
+      <div class="tension-box-label">
+        <span data-lang-inline="en">Grand Objectives · Dangerous</span>
+        <span data-lang-inline="zh">宏大目标 · 危险</span>
+      </div>
+      <div class="tension-box-title">
+        <span data-lang-inline="en">Strategic "Goals"</span>
+        <span data-lang-inline="zh">战略"目标"</span>
+      </div>
+      <ul class="tension-list" style="--color:var(--amber)">
+        <li>
+          <span data-lang-inline="en">Become the greatest novelist</span>
+          <span data-lang-inline="zh">成为最伟大的小说家</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Build a billion-dollar company</span>
+          <span data-lang-inline="zh">建立十亿美元公司</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Win the Nobel Prize</span>
+          <span data-lang-inline="zh">赢得诺贝尔奖</span>
+        </li>
+        <li>
+          <span data-lang-inline="en">Change the world</span>
+          <span data-lang-inline="zh">改变世界</span>
+        </li>
+      </ul>
+      <p style="margin-top:0.8rem; font-size:0.83rem; color:var(--muted);">
+        <span data-lang-inline="en">Path unknown. Metrics deceptive. Objectives filter out the stepping stones you need.</span>
+        <span data-lang-inline="zh">路径未知。指标具有欺骗性。目标过滤掉你所需的踏脚石。</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="paradox-box reveal reveal-delay-2">
+    <p>
+      <span data-lang-inline="en">
+        To achieve <em>grand things</em>, you must be willing to <em>not aim at them</em>.<br>
+        "Non-objective" is not passive — it is aggressively curious.
+      </span>
+      <span data-lang-inline="zh">
+        要实现<em>伟大的事情</em>，你必须愿意<em>不去瞄准它们</em>。<br>
+        "无目标"不是被动——而是积极进取的好奇。
+      </span>
+    </p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 8: QUOTES -->
+<section id="quotes">
+  <div class="section-label">
+    <span data-lang-inline="en">Key Insights</span>
+    <span data-lang-inline="zh">核心洞见</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">Quotes That Reframe Everything</span>
+    <span data-lang-inline="zh">重塑认知的金句</span>
+  </h2>
+
+  <div class="quotes-grid">
+    <div class="quote-card reveal reveal-delay-1">
+      <blockquote>"The greatest achievements in science, business, and art were not made by people following a plan — they came from following genuine curiosity wherever it led."</blockquote>
+      <div class="quote-zh">"科学、商业和艺术领域最伟大的成就，不是遵循计划的人创造的——它们来自追随真正好奇心的人，无论好奇心将他们带向何方。"</div>
+    </div>
+
+    <div class="quote-card reveal reveal-delay-2">
+      <blockquote>"Objectives can be the enemy of achievement when the path to the objective is not yet known."</blockquote>
+      <div class="quote-zh">"当通往目标的路径尚不明确时，目标可能成为成就的敌人。"</div>
+    </div>
+
+    <div class="quote-card reveal reveal-delay-3">
+      <blockquote>"Evolution is the greatest achiever of all time — and it has no objectives. It simply explores."</blockquote>
+      <div class="quote-zh">"进化是有史以来最伟大的成就者——它却毫无目标。它只是在探索。"</div>
+    </div>
+
+    <div class="quote-card reveal reveal-delay-1">
+      <blockquote>"Picbreeder teaches us: follow what's interesting, and extraordinary things emerge from the most unlikely starting points."</blockquote>
+      <div class="quote-zh">"Picbreeder告诉我们：追随有趣的事物，非凡的东西就会从最不可能的起点涌现出来。"</div>
+    </div>
+
+    <div class="quote-card reveal reveal-delay-2">
+      <blockquote>"The stepping stones to greatness never look like they lead to greatness. That's what makes them stepping stones."</blockquote>
+      <div class="quote-zh">"通往伟大的踏脚石，从来看起来都不像是通向伟大的。正是这一点使它们成为踏脚石。"</div>
+    </div>
+
+    <div class="quote-card reveal reveal-delay-3">
+      <blockquote>"The door to the greatest room is often hidden behind a door that looks like it leads somewhere unrelated."</blockquote>
+      <div class="quote-zh">"通向最伟大房间的门，往往隐藏在一扇看起来通向无关之处的门后面。"</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SECTION 9: RESOURCES -->
+<section id="resources">
+  <div class="section-label">
+    <span data-lang-inline="en">Further Exploration</span>
+    <span data-lang-inline="zh">延伸探索</span>
+  </div>
+
+  <h2 class="section-title reveal">
+    <span data-lang-inline="en">Resources & Related Ideas</span>
+    <span data-lang-inline="zh">资源与相关思想</span>
+  </h2>
+
+  <div class="resources-grid">
+    <a class="resource-card reveal reveal-delay-1" href="https://link.springer.com/book/10.1007/978-3-319-15524-1" target="_blank" rel="noopener">
+      <div class="resource-type">
+        <span data-lang-inline="en">Book · MIT Press</span>
+        <span data-lang-inline="zh">书籍 · MIT出版社</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">Why Greatness Cannot Be Planned</span>
+        <span data-lang-inline="zh">为什么伟大不能被计划</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">Kenneth O. Stanley & Joel Lehman. The original text — surprisingly readable for an academic book on AI. Springer, 2015.</span>
+        <span data-lang-inline="zh">肯尼斯·斯坦利 &amp; 乔尔·莱曼。原著——对于一本AI领域的学术书籍而言出奇地易读。Springer，2015年。</span>
+      </div>
+    </a>
+
+    <a class="resource-card reveal reveal-delay-2" href="https://www.cs.swarthmore.edu/~meeden/DevelopmentalRobotics/lehman_ecj11.pdf" target="_blank" rel="noopener">
+      <div class="resource-type">
+        <span data-lang-inline="en">Paper · Evolutionary Computation</span>
+        <span data-lang-inline="zh">论文 · 进化计算</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">Abandoning Objectives: Evolution through Novelty</span>
+        <span data-lang-inline="zh">放弃目标：通过新奇性进化</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">Lehman & Stanley's original paper on novelty search. The scientific foundation — shows maze experiments and biped walking results.</span>
+        <span data-lang-inline="zh">莱曼和斯坦利关于新奇搜索的原始论文。科学基础——展示迷宫实验和两足行走结果。</span>
+      </div>
+    </a>
+
+    <a class="resource-card reveal reveal-delay-3" href="https://www.ucf.edu/news/greatness-comes-intelligent-serendipitous-discovery-objectives-according-ucf-artificial-intelligence-researcher-kenneth-stanley/" target="_blank" rel="noopener">
+      <div class="resource-type">
+        <span data-lang-inline="en">Interview · UCF</span>
+        <span data-lang-inline="zh">访谈 · UCF</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">Serendipitous Discovery, Not Objectives</span>
+        <span data-lang-inline="zh">偶然发现，而非目标</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">Kenneth Stanley at UCF discusses how serendipity, not objectives, produces "greatness." Good entry point to his thinking.</span>
+        <span data-lang-inline="zh">肯尼斯·斯坦利在UCF讨论如何是偶然性而非目标产生了"伟大"。进入他思想的好切入点。</span>
+      </div>
+    </a>
+
+    <a class="resource-card reveal reveal-delay-4" href="https://lgmoneda.github.io/2021/02/23/on-why-greatness-cannot-be-planned.html" target="_blank" rel="noopener">
+      <div class="resource-type">
+        <span data-lang-inline="en">Essay · Application</span>
+        <span data-lang-inline="zh">文章 · 应用</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">How Data Science Happens in Industry</span>
+        <span data-lang-inline="zh">数据科学如何在工业界发生</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">A practitioner's take on applying novelty search thinking to how data science actually works in real organizations.</span>
+        <span data-lang-inline="zh">从从业者角度探讨如何将新奇搜索思维应用于数据科学在真实组织中实际运作的方式。</span>
+      </div>
+    </a>
+
+    <div class="resource-card reveal reveal-delay-1">
+      <div class="resource-type">
+        <span data-lang-inline="en">Concept · AI Research</span>
+        <span data-lang-inline="zh">概念 · AI研究</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">Exploration vs. Exploitation</span>
+        <span data-lang-inline="zh">探索 vs. 利用</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">The multi-armed bandit problem in reinforcement learning captures the same tension: explore widely or exploit known rewards? Novelty search is pure exploration.</span>
+        <span data-lang-inline="zh">强化学习中的多臂老虎机问题捕捉了同样的张力：广泛探索还是利用已知奖励？新奇搜索是纯粹的探索。</span>
+      </div>
+    </div>
+
+    <div class="resource-card reveal reveal-delay-2">
+      <div class="resource-type">
+        <span data-lang-inline="en">Related Book</span>
+        <span data-lang-inline="zh">相关书籍</span>
+      </div>
+      <div class="resource-title">
+        <span data-lang-inline="en">The Innovator's Dilemma — Clayton Christensen</span>
+        <span data-lang-inline="zh">创新者的困境 — 克莱顿·克里斯坦森</span>
+      </div>
+      <div class="resource-desc">
+        <span data-lang-inline="en">Incumbent companies fail because they optimize for known objectives. Disruptors succeed by exploring the margins — a business-world mirror of novelty search.</span>
+        <span data-lang-inline="zh">成熟企业失败是因为它们为已知目标优化。颠覆者通过探索边缘成功——这是商业世界中新奇搜索的镜像。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span data-lang-inline="en">Visual guide to</span>
+    <span data-lang-inline="zh">视觉导读</span>
+    &nbsp;
+    <a href="https://link.springer.com/book/10.1007/978-3-319-15524-1" target="_blank">Why Greatness Cannot Be Planned</a>
+    &nbsp;·&nbsp;
+    <span data-lang-inline="en">Kenneth O. Stanley &amp; Joel Lehman · Springer 2015</span>
+    <span data-lang-inline="zh">肯尼斯·斯坦利 &amp; 乔尔·莱曼 · Springer 2015</span>
+  </p>
+  <p style="margin-top:0.6rem; font-size:0.65rem; opacity:0.5;">
+    <span data-lang-inline="en">No copyright infringement intended · Educational use only</span>
+    <span data-lang-inline="zh">仅供教育学习使用</span>
+  </p>
+</footer>
+
+<!-- ============================================================
+// SCRIPTS
+// ============================================================ -->
+<script>
+/* --------------------------------------------------------
+// LANGUAGE TOGGLE
+// -------------------------------------------------------- */
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.body.classList.remove('lang-en', 'lang-zh');
+  document.body.classList.add('lang-' + lang);
+  document.getElementById('lang-toggle').textContent = lang === 'en' ? '中文' : 'EN';
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}
+
+// init
+setLang('en');
+
+/* --------------------------------------------------------
+// SCROLL PROGRESS BAR
+// -------------------------------------------------------- */
+window.addEventListener('scroll', () => {
+  const doc   = document.documentElement;
+  const total = doc.scrollHeight - doc.clientHeight;
+  const pct   = (window.scrollY / total) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+}, { passive: true });
+
+/* --------------------------------------------------------
+// SCROLL REVEAL
+// -------------------------------------------------------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* --------------------------------------------------------
+// HERO CANVAS — NODE NETWORK
+// -------------------------------------------------------- */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx    = canvas.getContext('2d');
+
+  /* resize */
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* node config */
+  const NODE_COUNT      = 58;
+  const CONNECT_RADIUS  = 155;
+  const AMBER_RATIO     = 0.15; // ~15% amber nodes
+
+  const nodes = [];
+
+  for (let i = 0; i < NODE_COUNT; i++) {
+    nodes.push({
+      x:       Math.random(),
+      y:       Math.random(),
+      vx:      (Math.random() - 0.5) * 0.00028,
+      vy:      (Math.random() - 0.5) * 0.00028,
+      phase:   Math.random() * Math.PI * 2,
+      speed:   0.4 + Math.random() * 0.6,
+      radius:  2.2 + Math.random() * 2.5,
+      isAmber: Math.random() < AMBER_RATIO,
+    });
+  }
+
+  /* color helpers */
+  function nodeColor(n, alpha) {
+    return n.isAmber
+      ? `rgba(240,160,48,${alpha})`
+      : `rgba(91,138,240,${alpha})`;
+  }
+
+  function lineColor(n1, n2, alpha) {
+    if (n1.isAmber || n2.isAmber) return `rgba(240,160,48,${alpha * 0.6})`;
+    return `rgba(91,138,240,${alpha})`;
+  }
+
+  let t = 0;
+  function frame() {
+    const W = canvas.width;
+    const H = canvas.height;
+
+    ctx.clearRect(0, 0, W, H);
+
+    t += 0.008;
+
+    /* update positions */
+    nodes.forEach(n => {
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0) n.x = 1;
+      if (n.x > 1) n.x = 0;
+      if (n.y < 0) n.y = 1;
+      if (n.y > 1) n.y = 0;
+    });
+
+    /* draw lines */
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i];
+        const b = nodes[j];
+        const dx = (a.x - b.x) * W;
+        const dy = (a.y - b.y) * H;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < CONNECT_RADIUS) {
+          const baseAlpha = (1 - dist / CONNECT_RADIUS) * 0.35;
+          const pulse = 0.5 + 0.5 * Math.sin(t * a.speed + a.phase);
+          const alpha = baseAlpha * (0.5 + pulse * 0.5);
+
+          ctx.beginPath();
+          ctx.moveTo(a.x * W, a.y * H);
+          ctx.lineTo(b.x * W, b.y * H);
+          ctx.strokeStyle = lineColor(a, b, alpha);
+          ctx.lineWidth = 0.75;
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* draw nodes */
+    nodes.forEach(n => {
+      const pulse = 0.5 + 0.5 * Math.sin(t * n.speed + n.phase);
+      const glowAlpha = 0.08 + pulse * 0.12;
+      const coreAlpha = 0.6 + pulse * 0.4;
+      const nx = n.x * W;
+      const ny = n.y * H;
+
+      /* glow */
+      const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, n.radius * 4);
+      grad.addColorStop(0, nodeColor(n, glowAlpha));
+      grad.addColorStop(1, nodeColor(n, 0));
+      ctx.beginPath();
+      ctx.arc(nx, ny, n.radius * 4, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      /* core */
+      ctx.beginPath();
+      ctx.arc(nx, ny, n.radius, 0, Math.PI * 2);
+      ctx.fillStyle = nodeColor(n, coreAlpha);
+      ctx.fill();
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  frame();
+})();
+</script>
+</body>
+</html>
